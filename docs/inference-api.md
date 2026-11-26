@@ -38,22 +38,21 @@ Script: `inference_08_edge_cases.py`.
 
 ## What didn't work for me
 
-1. **The first grounded call after idle is slow.** In my first retrieval run, the first grounded request reported `x-moss-retrieve-ms: 3896.7`, about 3.9 s, and the following requests took about 8 ms. For a voice agent, that's roughly four seconds of silence for the first caller. I re-checked this after controlled idle periods (35, 10 and 3 minutes); results are in the cold-start section below.
-2. **Requests over 4 MB get a dropped connection instead of `413`.** The docs promise `413` for a body over 4 MB. At 4.3 MB and 6 MB, the server closed the connection without any response (`RemoteProtocolError: Server disconnected`). At 3.9 MB it returned a proper `400 context_length_exceeded`.
+1. **Requests over 4 MB get a dropped connection instead of `413`.** The docs promise `413` for a body over 4 MB. At 4.3 MB and 6 MB, the server closed the connection without any response (`RemoteProtocolError: Server disconnected`). At 3.9 MB it returned a proper `400 context_length_exceeded`.
    Script: `inference_09_limit_checks.py body_size`.
-3. **Some error messages come from the inference backend, not the API.**
+2. **Some error messages come from the inference backend, not the API.**
    - `max_output_tokens: 0` → "**max_tokens** must be at least 1 (parameter=max_tokens, value=0)"
    - `max_output_tokens: 1000000000` → "**max_completion_tokens**=1000000000 cannot be greater than **max_model_len**=262144", with code `context_length_exceeded`
    - A malformed Responses-style function tool → a raw validation dump about `body.tools.0.function.name`, which is the Chat Completions shape.
 
    None of these name the field I actually sent.
-4. **An empty prompt is accepted and billed.** `input: ""` returned 200, billed 87 input and 47 output tokens, and fastlane-1 introduced itself in Chinese ("你好！我是 Moss fastlane-1…"). The Tasks API rejects an empty `goal`, so the two APIs disagree.
-5. **The rate-limit headers describe two different limits.** fastlane-1 allows 120 requests/min sustained, with a burst of 10. `x-ratelimit-limit-requests` reports 120, while `x-ratelimit-remaining-requests` counts down the burst bucket (9, 8 … 0; 49 on vendor models). A single 429 from my burst test carried `Retry-After: 1`, `x-ratelimit-reset-requests: 5s`, and the message "too many requests **per minute**", which is three different signals. The burst limit itself is enforced exactly: 20 concurrent requests gave 10 × 200 and 10 × 429.
-6. **A typo in an index name returns a misleading error.** `X-Moss-Indexes: does-not-exist` returns `403 permission_error: names an index outside this project`. The index doesn't exist in any project. Because this check runs first, the documented `400` for "more than 32 indexes" only shows up if all the names are real (duplicates are removed before counting).
-7. **Header values aren't validated.** `X-Moss-Retrieve: maybe` and `X-Moss-Cache: nah` are silently treated as "on", which is inconsistent with how strict body validation is.
-8. **The model's built-in identity shows up in answers.** Every request carries about 85 tokens of a built-in prompt that `X-Moss-System-Prompt: off` doesn't remove. Asked "what is Moss?", fastlane-1 says "Moss is the identity I use to refer to myself". A customer's branded voice agent will introduce itself as Moss unless its instructions override this.
+3. **An empty prompt is accepted and billed.** `input: ""` returned 200, billed 87 input and 47 output tokens, and fastlane-1 introduced itself in Chinese ("你好！我是 Moss fastlane-1…"). The Tasks API rejects an empty `goal`, so the two APIs disagree.
+4. **The rate-limit headers describe two different limits.** fastlane-1 allows 120 requests/min sustained, with a burst of 10. `x-ratelimit-limit-requests` reports 120, while `x-ratelimit-remaining-requests` counts down the burst bucket (9, 8 … 0; 49 on vendor models). A single 429 from my burst test carried `Retry-After: 1`, `x-ratelimit-reset-requests: 5s`, and the message "too many requests **per minute**", which is three different signals. The burst limit itself is enforced exactly: 20 concurrent requests gave 10 × 200 and 10 × 429.
+5. **A typo in an index name returns a misleading error.** `X-Moss-Indexes: does-not-exist` returns `403 permission_error: names an index outside this project`. The index doesn't exist in any project. Because this check runs first, the documented `400` for "more than 32 indexes" only shows up if all the names are real (duplicates are removed before counting).
+6. **Header values aren't validated.** `X-Moss-Retrieve: maybe` and `X-Moss-Cache: nah` are silently treated as "on", which is inconsistent with how strict body validation is.
+7. **The model's built-in identity shows up in answers.** Every request carries about 85 tokens of a built-in prompt that `X-Moss-System-Prompt: off` doesn't remove. Asked "what is Moss?", fastlane-1 says "Moss is the identity I use to refer to myself". A customer's branded voice agent will introduce itself as Moss unless its instructions override this.
    Script: `inference_09_limit_checks.py system_prompt`.
-9. **Smaller issues**
+8. **Smaller issues**
    - `GET /v1/models` lists every model, including OpenAI, Anthropic and Google ones, as `"owned_by": "moss"` with `"created": 0`.
    - The response header `vary: Origin, Origin` is duplicated.
    - `via` shows two Caddy hops behind the Google load balancer.
@@ -63,12 +62,21 @@ Script: `inference_08_edge_cases.py`.
 
 ## Cold start (re-check)
 
-<!-- COLD-START-RESULTS -->
-*Pending: the controlled re-check was still running when this was written.*
+In my first retrieval run, the first grounded request of the session reported `x-moss-retrieve-ms: 3896.7` (about 3.9 s). Every request after that took about 8 ms. That would mean several seconds of silence for a voice agent's first caller, so I tried to reproduce it with controlled idle periods and no other calls to the index in between (`inference_06_retrieval_cold_start.py`):
+
+| Idle before probe | First call (ungrounded, new connection) | First grounded call: `x-moss-retrieve-ms` | First grounded call: TTFT |
+|---|---|---|---|
+| 35 min | 2,319 ms | 9.9 ms | 177 ms |
+| 10 min | 1,024 ms | 9.9 ms | 159 ms |
+| 3 min | 249 ms | 9.9 ms | 171 ms |
+
+- **The retrieval cold start didn't reproduce.** After 35 minutes idle, retrieval took 9.9 ms. The 3.9 s request was real (it's in `logs/inference_05_retrieval_20261126T180708Z.jsonl`), but I can't make it happen again, so I'm reporting it as a one-off rather than a pattern.
+- **The first request after a long idle was slow (1.0–2.3 s), but I can't blame Moss for it.** That request also opened a new TCP/TLS connection over a mobile hotspot whose radio had been idle, and I didn't separate the two. A clean test needs a warmed connection, or a server-side timing header for model time.
+- Grounded calls were served by a different gateway box (`x-moss-box: gin001`) from ungrounded ones (`g2a0e48`), which fits the "retrieval and inference on the same machine" design.
 
 ## What I'd improve first
 
-1. **Keep indexes warm, or tell people about the cold start.** Either pre-load an index on the serving box when it's created or queried, or document the first-query cost and offer a cheap warm-up call. For voice, the first caller's experience is what people notice.
+1. **Add a server-side timing header for model time** (for example `x-moss-model-ttft-ms`, next to `x-moss-retrieve-ms`), so customers can tell Moss latency from their own network. It would have settled my cold-start question in one request.
 2. **Put API-level validation in front of the model server.** Errors should name the fields the caller sent (`max_output_tokens`, Responses-shaped `tools`), empty input should be rejected, and header values should be validated.
 3. **Return `413` above 4 MB,** as the docs say, instead of dropping the connection.
 4. **Fix the rate-limit headers.** Either report the burst limit in `x-ratelimit-limit-requests` or add separate burst headers, and make `Retry-After`, the reset header and the message agree.

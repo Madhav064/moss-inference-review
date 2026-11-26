@@ -1,0 +1,19 @@
+idle35m: waiting until 18:48:58Z
+  [idle35m] #0 grounded=False status=200 retrieve_ms=0.0 ttft=2319.3 total=2551.1 box=g2a0e48
+  [idle35m] #1 grounded=True  status=200 retrieve_ms=9.9 ttft=177.4 total=332.0 box=gin001
+  [idle35m] #2 grounded=True  status=200 retrieve_ms=9.9 ttft=200.5 total=415.5 box=gin001
+  [idle35m] #3 grounded=True  status=200 retrieve_ms=10.5 ttft=189.9 total=290.9 box=gin001
+  [idle35m] #4 grounded=True  status=200 retrieve_ms=10.2 ttft=177.8 total=324.5 box=gin001
+idle10m: waiting until 18:59:02Z
+  [idle10m] #0 grounded=False status=200 retrieve_ms=0.0 ttft=1024.2 total=1148.5 box=g2a0e48
+  [idle10m] #1 grounded=True  status=200 retrieve_ms=9.9 ttft=158.6 total=260.7 box=gin001
+  [idle10m] #2 grounded=True  status=200 retrieve_ms=9.8 ttft=165.0 total=243.0 box=gin001
+  [idle10m] #3 grounded=True  status=200 retrieve_ms=9.6 ttft=195.6 total=247.9 box=gin001
+  [idle10m] #4 grounded=True  status=200 retrieve_ms=10.6 ttft=166.6 total=372.2 box=gin001
+idle3m: waiting until 19:02:04Z
+  [idle3m] #0 grounded=False status=200 retrieve_ms=0.0 ttft=248.5 total=447.2 box=g2a0e48
+  [idle3m] #1 grounded=True  status=200 retrieve_ms=9.9 ttft=171.2 total=277.4 box=gin001
+  [idle3m] #2 grounded=True  status=200 retrieve_ms=10.6 ttft=165.1 total=282.1 box=gin001
+  [idle3m] #3 grounded=True  status=200 retrieve_ms=9.7 ttft=195.4 total=281.9 box=gin001
+  [idle3m] #4 grounded=True  status=200 retrieve_ms=9.8 ttft=160.2 total=347.9 box=gin001
+log: logs\inference_06_retrieval_cold_start_20261126T181859Z.jsonl

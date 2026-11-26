@@ -16,7 +16,7 @@ Raw output from every run. File names follow the script that wrote them, plus a 
 | `inference_04_latency_control.py` | `inference_04_latency_control_20261126T172559Z.jsonl` | Interleaved control used to separate network spikes from inference latency. |
 | `inference_05_retrieval.py` | `inference_05_retrieval_20261126T180708Z.jsonl` | Index contents, grounding on/off, retrieval overhead. The run stopped at one edge case because `httpx` itself refuses a header value with leading spaces. |
 | | `inference_05_retrieval_20261126T180939Z.jsonl`, `..._edge_cases_rerun_console.txt` | Edge cases re-run with that case changed to spaces around the comma. |
-| `inference_06_retrieval_cold_start.py` | `inference_06_retrieval_cold_start_*.jsonl` | Controlled idle periods before grounded calls. |
+| `inference_06_retrieval_cold_start.py` | `inference_06_retrieval_cold_start_20261126T181859Z.jsonl`, `..._console.txt` | Grounded calls after 35, 10 and 3 minutes of idle. The 3.9 s retrieval from the `inference_05` run did not reproduce. |
 | `inference_07_openai_compatibility.py` | `inference_07_openai_compatibility_20261126T181220Z*` | 17 checks with the official `openai` client. |
 | `inference_08_edge_cases.py` | `inference_08_edge_cases_20261126T181330Z*` | Validation, size limits, reply-cache correctness, burst rate limiting. |
 | `inference_09_limit_checks.py` | `inference_09_index_limit_*`, `inference_09_body_size_*`, `inference_09_system_prompt_*` | Follow-up checks on the 32-index limit, the 4 MB body limit and the built-in prompt. |

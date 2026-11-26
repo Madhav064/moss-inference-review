@@ -17,11 +17,11 @@ Testing was done on 26–27 Nov 2026 with `moss` 1.26.0 and `openai` 3.60.0.
 - OpenAI compatibility is solid: 16/16 checks passed with the official client, including tool calling and strict JSON output on both APIs.
 - The reply cache is keyed correctly. I couldn't get it to return an answer meant for a different request.
 - Where it broke:
-  - The first grounded call after idle spent 3.9 s in retrieval. <!-- COLD-START-SUMMARY -->
   - Bodies over 4 MB get a dropped connection instead of `413`.
   - Some error messages leak the model server's field names (`max_tokens`, `max_model_len`).
   - Empty input is accepted and billed.
   - The rate-limit headers mix the sustained and burst limits.
+- One grounded call spent 3.9 s in retrieval. I couldn't reproduce it after 3, 10 or 35 minutes idle (retrieval stayed at about 10 ms), so I've written it up as a one-off, not a pattern.
 
 **Tasks API** ([details](docs/tasks-api.md))
 - The agent is accurate and honest. It matched the live Hacker News #1 title, browsed to iana.org for a real contact address, refused to invent a number for a fictional population, and ignored a prompt injection.
