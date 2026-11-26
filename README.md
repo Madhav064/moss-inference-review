@@ -32,7 +32,7 @@ Testing was done on 26–27 Nov 2026 with `moss` 1.26.0 and `openai` 3.60.0.
   - Cancel takes about 14 s to land.
   - Loopback and private-network start URLs are accepted.
 
-Total spend for all testing: about $1.40 of the $10 sign-up credit.
+Total spend for all testing: $0.75 of the $10 sign-up credit ($0.15 inference tokens, $0.02 for 40 retrievals, $0.58 for 20 browser tasks), per the portal Usage page on 27 Nov.
 
 ## Repository layout
 
