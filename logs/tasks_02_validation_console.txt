@@ -1,0 +1,54 @@
+empty_body                                   400                     invalid_request_error | goal must be text of 1 to 20000 characters
+goal_empty_string                            400                     invalid_request_error | goal must be text of 1 to 20000 characters
+goal_whitespace                              400                     invalid_request_error | goal must be text of 1 to 20000 characters
+goal_missing                                 400                     invalid_request_error | goal must be text of 1 to 20000 characters
+environment_missing                          400                     invalid_request_error | environment must be {"type": "browser"}; v0 runs browser tasks only
+environment_type_desktop                     400                     invalid_request_error | environment must be {"type": "browser"}; v0 runs browser tasks only
+goal_number_not_string                       400                     invalid_request_error | goal must be text of 1 to 20000 characters
+unknown_top_level_field                      400                     invalid_request_error | Unknown field foo
+unknown_env_field                            400                     invalid_request_error | environment takes type, start_url and proxy_country only
+model_does_not_exist                         400                     model_not_found | model must be a Moss tier or a Moss catalog model that tasks serve: moss-advanced, moss-balanced, moss-balance
+model_inference_only_fastlane                202  CREATED+cancelled   |  | limits={'max_cost_usd': 0.02, 'max_runtime_seconds': 60} final=cancelled cost=0.000333
+effort_extreme                               400                     invalid_request_error | effort must be low, medium or high
+start_url_not_a_url                          400                     invalid_request_error | environment.start_url must be an http or https URL, or a host such as example.com
+start_url_file_scheme                        400                     invalid_request_error | environment.start_url must be an http or https URL, or a host such as example.com
+start_url_javascript                         400                     invalid_request_error | environment.start_url must be an http or https URL, or a host such as example.com
+start_url_localhost                          202  CREATED+cancelled   |  | limits={'max_cost_usd': 0.02, 'max_runtime_seconds': 60} final=cancelled cost=0.000333
+start_url_private_10x                        202  CREATED+cancelled   |  | limits={'max_cost_usd': 0.02, 'max_runtime_seconds': 60} final=cancelled cost=0.000333
+start_url_data_url                           400                     invalid_request_error | environment.start_url must be an http or https URL, or a host such as example.com
+start_url_10kb                               202  CREATED+cancelled   |  | limits={'max_cost_usd': 0.02, 'max_runtime_seconds': 60} final=cancelled cost=0.000333
+cost_negative                                400                     invalid_request_error | limits.max_cost_usd must be a number from 0.01 to 50
+cost_zero                                    400                     invalid_request_error | limits.max_cost_usd must be a number from 0.01 to 50
+cost_huge                                    400                     invalid_request_error | limits.max_cost_usd must be a number from 0.01 to 50
+cost_string                                  400                     invalid_request_error | limits.max_cost_usd must be a number from 0.01 to 50
+cost_nan_literal                             400                     invalid_request_error | The body must be JSON, without NaN, Infinity or numbers too big for a float
+runtime_zero                                 400                     invalid_request_error | limits.max_runtime_seconds must be a number from 60 to 7200
+runtime_negative                             400                     invalid_request_error | limits.max_runtime_seconds must be a number from 60 to 7200
+runtime_huge                                 400                     invalid_request_error | limits.max_runtime_seconds must be a number from 60 to 7200
+limits_omitted                               202  CREATED+cancelled   |  | limits={'max_cost_usd': 2.0, 'max_runtime_seconds': 1800} final=cancelled cost=0.000333
+limits_unknown_key                           400                     invalid_request_error | limits takes max_runtime_seconds and max_cost_usd
+schema_invalid_type                          400                     invalid_request_error | output_schema must describe one JSON object: its "type" must be "object". For a list, put it in a property, su
+schema_not_object                            400                     invalid_request_error | output_schema must be a JSON Schema object under 20000 bytes
+schema_top_level_array                       400                     invalid_request_error | output_schema must describe one JSON object: its "type" must be "object". For a list, put it in a property, su
+goal_200kb                                   400                     invalid_request_error | goal must be text of 1 to 20000 characters
+metadata_200kb                               400                     invalid_request_error | metadata must be an object under 4000 bytes
+metadata_deep_nesting                        202  CREATED+cancelled   |  | limits={'max_cost_usd': 0.02, 'max_runtime_seconds': 60} final=cancelled cost=0.000333
+malformed_json                               400                     invalid_request_error | The body must be JSON, without NaN, Infinity or numbers too big for a float
+no_auth                                      401                     authentication_error | Missing bearer token
+wrong_key                                    401                     authentication_error | The project credentials were rejected
+empty_idempotency_key                        202  CREATED+cancelled   |  | limits={'max_cost_usd': 0.02, 'max_runtime_seconds': 60} final=cancelled cost=0.000333
+get_nonexistent                              404                     not_found_error | No task with this id in this project
+get_garbage_id                               404                     not_found_error | No task with this id in this project
+get_path_traversal                           404                      | 
+list_tasks                                   200                      | 
+trace_nonexistent                            404                     not_found_error | No task with this id in this project
+cancel_nonexistent                           404                     not_found_error | No task with this id in this project
+cancel_completed_task                        200  CREATED+cancelled   |  | limits={'max_cost_usd': 0.1, 'max_runtime_seconds': 180} final=completed cost=0.063424
+
+idempotency: first=202 task_3a01efab79694d53823718e2f1a178a0 | same body=202 task_3a01efab79694d53823718e2f1a178a0 | different body=422 None {'message': 'This Idempotency-Key was sent with another body. Send a new key for a new task', 'type': 'invalid_request_error', 'code': 'idempotency_key_reused', 'request_id': 'c77c54bef52649769bde401ba025c304'}
+   task_3a01efab79694d53823718e2f1a178a0 final=cancelled cost=0.000333
+
+double cancel: first=200 running cancel_requested=True | second=200 running
+
+log: logs\tasks_validation_20261126T173557Z.jsonl
+summary: logs\tasks_validation_20261126T173557Z_summary.json

@@ -1,0 +1,75 @@
+create -> 202 in 1928.3ms
+{
+  "id": "task_28cf724affd24850887696fbb152c128",
+  "status": "queued",
+  "model": "moss-balanced",
+  "effort": "medium",
+  "limits": {
+    "max_cost_usd": 0.1,
+    "max_runtime_seconds": 180
+  },
+  "result": null,
+  "verification": null,
+  "usage": null,
+  "error": null,
+  "cancel_requested": false,
+  "trace_available": false,
+  "created_at": "2026-11-26T17:31:36.461507+00:00",
+  "started_at": null,
+  "finished_at": null
+}
+    [   0.6s] task_28cf724affd24850887696fbb152c128 -> running
+    [  29.1s] task_28cf724affd24850887696fbb152c128 -> completed
+
+FINAL:
+{
+  "id": "task_28cf724affd24850887696fbb152c128",
+  "status": "completed",
+  "model": "moss-balanced",
+  "effort": "medium",
+  "limits": {
+    "max_cost_usd": 0.1,
+    "max_runtime_seconds": 180
+  },
+  "result": {
+    "output": {
+      "heading": "Not displayed",
+      "link_text": "Learn more"
+    },
+    "output_text": "{\"heading\":\"Not displayed\",\"link_text\":\"Learn more\"}"
+  },
+  "verification": {
+    "method": "output_schema",
+    "passed": true
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.063091,
+      "total_usd": 0.063424,
+      "browser_usd": 0.0003333333333333333,
+      "traffic_usd": null
+    },
+    "steps": 4,
+    "cost_usd": 0.063091,
+    "model_calls": 5,
+    "input_tokens": 62164,
+    "output_tokens": 467,
+    "browser_minutes": 0.47,
+    "browser_seconds": 28,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 44200
+  },
+  "error": null,
+  "cancel_requested": false,
+  "trace_available": true,
+  "created_at": "2026-11-26T17:31:36.461507+00:00",
+  "started_at": "2026-11-26T17:31:36.477173+00:00",
+  "finished_at": "2026-11-26T17:32:05.371572+00:00"
+}
+transitions: [(0.6, 'running'), (29.1, 'completed')]
+
+trace -> 200; {"final_result": "{\"heading\":\"Not displayed\",\"link_text\":\"Learn more\"}", "steps": 4, "screenshots": [{"path": "00001-step-3.png", "step": 3, "captured_at": 1795714309.7531455, "url": "https://example.com/"}, {"path": "00002-step-4.png", "step": 4, "captured_at": 1795714313.769881, "url": "https://example.com/"}], "timeline": [{"step": 1, "at": 1795714303.2793934, "kind": "text", "text": "I\u2019ll open `https://example.com`, read its main heading and only link, and return those two values as JSON without creating files.", "url": null}, {"step": 2, "at": 1795714303.482153, "kind": "tool", "text": "skill", "url": null}, {"step": 3, "at": 1795714309.7739334, "kind": "tool", "text": "browser_execute", "url": "https://example.com/"}, {"step": 4, "at": 1795714313.790847, "kind": "tool", "text": "browser_execute", "url": "https://example.com/"}, {"step": 5, "at": 1795714324.4792109, "kind": "text", "text": "{\"heading\":\"Not displayed\",\"link_text\":\"Learn more\"}", "url": null}], "video": {"path": "session-1.mp4", "bytes": 160022, "started_at": "2026-11-26T17:31:36.687000+00:00"}}
+
+files -> 200; {"object": "list", "data": [{"path": "screenshots/agent/ses_de71647f8ffePkdZxE06a205E1-1795714309049-000.png", "bytes": 72683}, {"path": "screenshots/agent/ses_de71647f8ffePkdZxE06a205E1-1795714313480-000.png", "bytes": 72683}, {"path": "screenshots/runner/00001-step-3.png", "bytes": 72683}, {"path": "screenshots/runner/00002-step-4.png", "bytes": 72683}]}
+
+log: logs\tasks_happy_path_20261126T173128Z.jsonl

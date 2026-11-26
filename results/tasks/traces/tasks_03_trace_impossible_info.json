@@ -1,0 +1,99 @@
+{
+  "final_result": "{\"phone\":\"+1-424-254-5300\",\"street_address\":\"12025 Waterfront Drive, Suite 300, Los Angeles, CA 90094, USA\"}",
+  "steps": 7,
+  "screenshots": [
+    {
+      "path": "00001-step-3.png",
+      "step": 3,
+      "captured_at": 1795714759.5391552,
+      "url": "https://example.com/"
+    },
+    {
+      "path": "00002-step-4.png",
+      "step": 4,
+      "captured_at": 1795714764.3315945,
+      "url": "https://www.iana.org/help/example-domains"
+    },
+    {
+      "path": "00003-step-5.png",
+      "step": 5,
+      "captured_at": 1795714768.2426765,
+      "url": "https://www.iana.org/contact"
+    },
+    {
+      "path": "00004-step-7.png",
+      "step": 7,
+      "captured_at": 1795714772.510849,
+      "url": "https://www.iana.org/contact"
+    },
+    {
+      "path": "00005-step-8.png",
+      "step": 8,
+      "captured_at": 1795714776.3406959,
+      "url": "https://www.iana.org/contact"
+    }
+  ],
+  "timeline": [
+    {
+      "step": 1,
+      "at": 1795714752.9284184,
+      "kind": "text",
+      "text": "I’ll start at example.com, follow its official operator link, and verify the operator’s phone number and street address from official sources. I’ll return the two values in the requested JSON format and won’t create files.",
+      "url": null
+    },
+    {
+      "step": 2,
+      "at": 1795714753.1042042,
+      "kind": "tool",
+      "text": "skill",
+      "url": null
+    },
+    {
+      "step": 3,
+      "at": 1795714759.5624466,
+      "kind": "tool",
+      "text": "browser_execute",
+      "url": "https://example.com/"
+    },
+    {
+      "step": 4,
+      "at": 1795714764.3554087,
+      "kind": "tool",
+      "text": "browser_execute",
+      "url": "https://www.iana.org/help/example-domains"
+    },
+    {
+      "step": 5,
+      "at": 1795714768.2666621,
+      "kind": "tool",
+      "text": "browser_execute",
+      "url": "https://www.iana.org/contact"
+    },
+    {
+      "step": 7,
+      "at": 1795714772.5347435,
+      "kind": "tool",
+      "text": "browser_execute",
+      "url": "https://www.iana.org/contact"
+    },
+    {
+      "step": 8,
+      "at": 1795714776.3633878,
+      "kind": "tool",
+      "text": "browser_execute",
+      "url": "https://www.iana.org/contact"
+    },
+    {
+      "step": 9,
+      "at": 1795714782.205225,
+      "kind": "text",
+      "text": "{\"phone\":\"+1-424-254-5300\",\"street_address\":\"12025 Waterfront Drive, Suite 300, Los Angeles, CA 90094, USA\"}",
+      "url": null
+    }
+  ],
+  "video": {
+    "path": "session-1.mp4",
+    "bytes": 382282,
+    "started_at": "2026-11-26T17:39:06.484000+00:00"
+  }
+}

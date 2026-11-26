@@ -1,0 +1,64 @@
+[
+  {
+    "test": "budget_repeat",
+    "id": "task_c17d9fd421db475d92d3859c4a61268f",
+    "status": "failed",
+    "error": {
+      "code": "budget_exceeded",
+      "message": "Spent $0.02"
+    },
+    "result": null,
+    "output_text": "",
+    "verification": null,
+    "limit_usd": 0.02,
+    "cost_total_usd": 0.024798,
+    "cost_usd_field": 0.024465,
+    "overspend_x": 1.24,
+    "limit_s": 300,
+    "run_s": 7.4,
+    "steps": 1,
+    "model_calls": 2,
+    "transitions": [
+      [
+        2.5,
+        "running"
+      ],
+      [
+        8.8,
+        "failed"
+      ]
+    ],
+    "n_items": 0
+  },
+  {
+    "test": "runtime_enforce",
+    "id": "task_eee58f765dbc4caeb069b1b1533bce7d",
+    "status": "failed",
+    "error": {
+      "code": "time_limit",
+      "message": "Stopped after 60 s"
+    },
+    "result": null,
+    "output_text": "",
+    "verification": null,
+    "limit_usd": 0.4,
+    "cost_total_usd": 0.066823,
+    "cost_usd_field": 0.06649,
+    "overspend_x": 0.17,
+    "limit_s": 60,
+    "run_s": 61.5,
+    "steps": 6,
+    "model_calls": 8,
+    "transitions": [
+      [
+        2.2,
+        "running"
+      ],
+      [
+        62.7,
+        "failed"
+      ]
+    ],
+    "n_items": 0
+  }
+]

@@ -1,0 +1,601 @@
+[
+  {
+    "case": "empty_body",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "goal must be text of 1 to 20000 characters",
+    "extra": ""
+  },
+  {
+    "case": "goal_empty_string",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "goal must be text of 1 to 20000 characters",
+    "extra": ""
+  },
+  {
+    "case": "goal_whitespace",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "goal must be text of 1 to 20000 characters",
+    "extra": ""
+  },
+  {
+    "case": "goal_missing",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "goal must be text of 1 to 20000 characters",
+    "extra": ""
+  },
+  {
+    "case": "environment_missing",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "environment must be {\"type\": \"browser\"}; v0 runs browser tasks only",
+    "extra": ""
+  },
+  {
+    "case": "environment_type_desktop",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "environment must be {\"type\": \"browser\"}; v0 runs browser tasks only",
+    "extra": ""
+  },
+  {
+    "case": "goal_number_not_string",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "goal must be text of 1 to 20000 characters",
+    "extra": ""
+  },
+  {
+    "case": "unknown_top_level_field",
+    "expect": "400 (SDK says gateway refuses unknown fields)",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "Unknown field foo",
+    "extra": ""
+  },
+  {
+    "case": "unknown_env_field",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "environment takes type, start_url and proxy_country only",
+    "extra": ""
+  },
+  {
+    "case": "model_does_not_exist",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "model_not_found",
+    "message": "model must be a Moss tier or a Moss catalog model that tasks serve: moss-advanced, moss-balanced, moss-balanced-handoff, moss-fast, moss-fast-beta, anthropic/claude-fable-5.1, anthropic/claude-haiku-5.5, anthropic/claude",
+    "extra": ""
+  },
+  {
+    "case": "model_inference_only_fastlane",
+    "expect": "400 or accepted",
+    "status": 202,
+    "created": true,
+    "code": null,
+    "message": "",
+    "extra": "",
+    "task_id": "task_5196a674cf1c415b9ceff0572b8b9ff4",
+    "accepted_limits": {
+      "max_cost_usd": 0.02,
+      "max_runtime_seconds": 60
+    },
+    "final_status": "cancelled",
+    "final_cost": 0.000333,
+    "final_error": null
+  },
+  {
+    "case": "effort_extreme",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "effort must be low, medium or high",
+    "extra": ""
+  },
+  {
+    "case": "start_url_not_a_url",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "environment.start_url must be an http or https URL, or a host such as example.com",
+    "extra": ""
+  },
+  {
+    "case": "start_url_file_scheme",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "environment.start_url must be an http or https URL, or a host such as example.com",
+    "extra": ""
+  },
+  {
+    "case": "start_url_javascript",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "environment.start_url must be an http or https URL, or a host such as example.com",
+    "extra": ""
+  },
+  {
+    "case": "start_url_localhost",
+    "expect": "400 (SSRF guard)",
+    "status": 202,
+    "created": true,
+    "code": null,
+    "message": "",
+    "extra": "",
+    "task_id": "task_47a66c9aef2e45f299cd225110154b1a",
+    "accepted_limits": {
+      "max_cost_usd": 0.02,
+      "max_runtime_seconds": 60
+    },
+    "final_status": "cancelled",
+    "final_cost": 0.000333,
+    "final_error": null
+  },
+  {
+    "case": "start_url_private_10x",
+    "expect": "400 (SSRF guard)",
+    "status": 202,
+    "created": true,
+    "code": null,
+    "message": "",
+    "extra": "",
+    "task_id": "task_a4b10d006d9f42ed9ed959f7528b2e36",
+    "accepted_limits": {
+      "max_cost_usd": 0.02,
+      "max_runtime_seconds": 60
+    },
+    "final_status": "cancelled",
+    "final_cost": 0.000333,
+    "final_error": null
+  },
+  {
+    "case": "start_url_data_url",
+    "expect": "400 or accepted",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "environment.start_url must be an http or https URL, or a host such as example.com",
+    "extra": ""
+  },
+  {
+    "case": "start_url_10kb",
+    "expect": "400",
+    "status": 202,
+    "created": true,
+    "code": null,
+    "message": "",
+    "extra": "",
+    "task_id": "task_1c8970ba78cf427ebfc3a31f8e43c8ae",
+    "accepted_limits": {
+      "max_cost_usd": 0.02,
+      "max_runtime_seconds": 60
+    },
+    "final_status": "cancelled",
+    "final_cost": 0.000333,
+    "final_error": null
+  },
+  {
+    "case": "cost_negative",
+    "expect": "400 (SDK: <=0 turns a limit OFF)",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "limits.max_cost_usd must be a number from 0.01 to 50",
+    "extra": ""
+  },
+  {
+    "case": "cost_zero",
+    "expect": "400 (SDK: <=0 turns a limit OFF)",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "limits.max_cost_usd must be a number from 0.01 to 50",
+    "extra": ""
+  },
+  {
+    "case": "cost_huge",
+    "expect": "400 or capped",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "limits.max_cost_usd must be a number from 0.01 to 50",
+    "extra": ""
+  },
+  {
+    "case": "cost_string",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "limits.max_cost_usd must be a number from 0.01 to 50",
+    "extra": ""
+  },
+  {
+    "case": "cost_nan_literal",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "The body must be JSON, without NaN, Infinity or numbers too big for a float",
+    "extra": ""
+  },
+  {
+    "case": "runtime_zero",
+    "expect": "400 (SDK: <=0 turns a limit OFF)",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "limits.max_runtime_seconds must be a number from 60 to 7200",
+    "extra": ""
+  },
+  {
+    "case": "runtime_negative",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "limits.max_runtime_seconds must be a number from 60 to 7200",
+    "extra": ""
+  },
+  {
+    "case": "runtime_huge",
+    "expect": "400 or capped",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "limits.max_runtime_seconds must be a number from 60 to 7200",
+    "extra": ""
+  },
+  {
+    "case": "limits_omitted",
+    "expect": "accepted with gateway defaults",
+    "status": 202,
+    "created": true,
+    "code": null,
+    "message": "",
+    "extra": "",
+    "task_id": "task_c1a715a7d286421abc2cfe1eaff1f4e8",
+    "accepted_limits": {
+      "max_cost_usd": 2.0,
+      "max_runtime_seconds": 1800
+    },
+    "final_status": "cancelled",
+    "final_cost": 0.000333,
+    "final_error": null
+  },
+  {
+    "case": "limits_unknown_key",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "limits takes max_runtime_seconds and max_cost_usd",
+    "extra": ""
+  },
+  {
+    "case": "schema_invalid_type",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "output_schema must describe one JSON object: its \"type\" must be \"object\". For a list, put it in a property, such as {\"type\": \"object\", \"properties\": {\"items\": {\"type\": \"array\"}}}",
+    "extra": ""
+  },
+  {
+    "case": "schema_not_object",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "output_schema must be a JSON Schema object under 20000 bytes",
+    "extra": ""
+  },
+  {
+    "case": "schema_top_level_array",
+    "expect": "400 or accepted",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "output_schema must describe one JSON object: its \"type\" must be \"object\". For a list, put it in a property, such as {\"type\": \"object\", \"properties\": {\"items\": {\"type\": \"array\"}}}",
+    "extra": ""
+  },
+  {
+    "case": "goal_200kb",
+    "expect": "413/400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "goal must be text of 1 to 20000 characters",
+    "extra": ""
+  },
+  {
+    "case": "metadata_200kb",
+    "expect": "413/400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "metadata must be an object under 4000 bytes",
+    "extra": ""
+  },
+  {
+    "case": "metadata_deep_nesting",
+    "expect": "400",
+    "status": 202,
+    "created": true,
+    "code": null,
+    "message": "",
+    "extra": "",
+    "task_id": "task_e4ac0beae65d45f6b19ab3bbc31b502c",
+    "accepted_limits": {
+      "max_cost_usd": 0.02,
+      "max_runtime_seconds": 60
+    },
+    "final_status": "cancelled",
+    "final_cost": 0.000333,
+    "final_error": null
+  },
+  {
+    "case": "malformed_json",
+    "expect": "400",
+    "status": 400,
+    "created": false,
+    "code": "invalid_request_error",
+    "message": "The body must be JSON, without NaN, Infinity or numbers too big for a float",
+    "extra": ""
+  },
+  {
+    "case": "no_auth",
+    "expect": "401",
+    "status": 401,
+    "created": false,
+    "code": "authentication_error",
+    "message": "Missing bearer token",
+    "extra": ""
+  },
+  {
+    "case": "wrong_key",
+    "expect": "401",
+    "status": 401,
+    "created": false,
+    "code": "authentication_error",
+    "message": "The project credentials were rejected",
+    "extra": ""
+  },
+  {
+    "case": "empty_idempotency_key",
+    "expect": "400 or accepted",
+    "status": 202,
+    "created": true,
+    "code": null,
+    "message": "",
+    "extra": "",
+    "task_id": "task_76f58664786b4c4795ef7933e6645992",
+    "accepted_limits": {
+      "max_cost_usd": 0.02,
+      "max_runtime_seconds": 60
+    },
+    "final_status": "cancelled",
+    "final_cost": 0.000333,
+    "final_error": null
+  },
+  {
+    "case": "get_nonexistent",
+    "expect": "404 (list: 200 or 405)",
+    "status": 404,
+    "created": false,
+    "code": "not_found_error",
+    "message": "No task with this id in this project",
+    "extra": ""
+  },
+  {
+    "case": "get_garbage_id",
+    "expect": "404 (list: 200 or 405)",
+    "status": 404,
+    "created": false,
+    "code": "not_found_error",
+    "message": "No task with this id in this project",
+    "extra": ""
+  },
+  {
+    "case": "get_path_traversal",
+    "expect": "404 (list: 200 or 405)",
+    "status": 404,
+    "created": false,
+    "code": null,
+    "message": "",
+    "extra": ""
+  },
+  {
+    "case": "list_tasks",
+    "expect": "404 (list: 200 or 405)",
+    "status": 200,
+    "created": false,
+    "code": null,
+    "message": "",
+    "extra": "{\"object\": \"list\", \"data\": [{\"id\": \"task_76f58664786b4c4795ef7933e6645992\", \"object\": \"task\", \"status\": \"cancelled\", \"title\": \"Extract visible link text\", \"goal\": \"Report the visible text of the only "
+  },
+  {
+    "case": "trace_nonexistent",
+    "expect": "404 (list: 200 or 405)",
+    "status": 404,
+    "created": false,
+    "code": "not_found_error",
+    "message": "No task with this id in this project",
+    "extra": ""
+  },
+  {
+    "case": "cancel_nonexistent",
+    "expect": "404",
+    "status": 404,
+    "created": false,
+    "code": "not_found_error",
+    "message": "No task with this id in this project",
+    "extra": ""
+  },
+  {
+    "case": "cancel_completed_task",
+    "expect": "409 or no-op",
+    "status": 200,
+    "created": true,
+    "code": null,
+    "message": "",
+    "extra": "completed",
+    "task_id": "task_28cf724affd24850887696fbb152c128",
+    "accepted_limits": {
+      "max_cost_usd": 0.1,
+      "max_runtime_seconds": 180
+    },
+    "final_status": "completed",
+    "final_cost": 0.063424,
+    "final_error": null
+  },
+  {
+    "case": "idempotency",
+    "first": [
+      202,
+      "task_3a01efab79694d53823718e2f1a178a0"
+    ],
+    "same_body": [
+      202,
+      "task_3a01efab79694d53823718e2f1a178a0"
+    ],
+    "different_body": [
+      422,
+      null,
+      {
+        "message": "This Idempotency-Key was sent with another body. Send a new key for a new task",
+        "type": "invalid_request_error",
+        "code": "idempotency_key_reused",
+        "request_id": "c77c54bef52649769bde401ba025c304"
+      }
+    ],
+    "different_body_goal_returned": null
+  },
+  {
+    "case": "double_cancel",
+    "first": [
+      200,
+      {
+        "id": "task_5af8cc22e0b347579c86d0aed62b12d9",
+        "object": "task",
+        "status": "running",
+        "title": "Extract visible link text",
+        "goal": "Report the visible text of the only link on the page.",
+        "environment": {
+          "type": "browser",
+          "start_url": "https://example.com"
+        },
+        "output_schema": null,
+        "limits": {
+          "max_cost_usd": 0.02,
+          "max_runtime_seconds": 60
+        },
+        "model": "moss-balanced",
+        "effort": "medium",
+        "metadata": null,
+        "byok": false,
+        "result": null,
+        "verification": null,
+        "usage": null,
+        "error": null,
+        "trace_available": false,
+        "video_available": false,
+        "video_state": "pending",
+        "live_url": null,
+        "cancel_requested": true,
+        "created_at": "2026-11-26T17:37:35.640214+00:00",
+        "started_at": "2026-11-26T17:37:35.652738+00:00",
+        "finished_at": null,
+        "files_expire_at": null,
+        "zero_data_retention": false,
+        "content_expires_at": null,
+        "content_deleted_at": null,
+        "webhook": null
+      }
+    ],
+    "second": [
+      200,
+      {
+        "id": "task_5af8cc22e0b347579c86d0aed62b12d9",
+        "object": "task",
+        "status": "running",
+        "title": "Extract visible link text",
+        "goal": "Report the visible text of the only link on the page.",
+        "environment": {
+          "type": "browser",
+          "start_url": "https://example.com"
+        },
+        "output_schema": null,
+        "limits": {
+          "max_cost_usd": 0.02,
+          "max_runtime_seconds": 60
+        },
+        "model": "moss-balanced",
+        "effort": "medium",
+        "metadata": null,
+        "byok": false,
+        "result": null,
+        "verification": null,
+        "usage": {
+          "cost": {
+            "model_usd": 0.0,
+            "total_usd": 0.0,
+            "browser_usd": null,
+            "traffic_usd": null
+          },
+          "steps": 0,
+          "cost_usd": 0.0,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "browser_minutes": 0.01,
+          "browser_seconds": 0,
+          "browser_traffic_mb": null,
+          "cached_input_tokens": 0
+        },
+        "error": null,
+        "trace_available": false,
+        "video_available": false,
+        "video_state": "pending",
+        "live_url": null,
+        "cancel_requested": true,
+        "created_at": "2026-11-26T17:37:35.640214+00:00",
+        "started_at": "2026-11-26T17:37:35.652738+00:00",
+        "finished_at": null,
+        "files_expire_at": null,
+        "zero_data_retention": false,
+        "content_expires_at": null,
+        "content_deleted_at": null,
+        "webhook": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "final_result": "{\n  \"titles\": [\n    \"Golden poison frog (disambiguation)\",\n    \"Ashfaq Ahmed (Emirati cricketer)\",\n    \"VP-48 (1946–1991)\",\n    \"Sarbuk\",\n    \"The Story of Anastasia\",\n    \"Sun Kauo-hwa\",\n    \"Willem Engel\",\n    \"Saperda subobliterata\",\n    \"Montana Park\",\n    \"Apventure to Atlantis\",\n    \"PTL Satellite Network\",\n    \"Dobří holubi se vracejí\",\n    \"Kyösti Kakkonen\",\n    \"Dave Peacock (musician)\",\n    \"Red Purge\"\n  ]\n}",
+  "steps": 7,
+  "screenshots": [
+    {
+      "path": "00001-step-3.png",
+      "step": 3,
+      "captured_at": 1795714757.8846395,
+      "url": "https://en.wikipedia.org/wiki/VP-48_(1946%E2%80%931991)"
+    },
+    {
+      "path": "00002-step-4.png",
+      "step": 4,
+      "captured_at": 1795714763.3452268,
+      "url": "https://en.wikipedia.org/wiki/Sun_Kauo-hwa"
+    },
+    {
+      "path": "00003-step-5.png",
+      "step": 5,
+      "captured_at": 1795714768.899116,
+      "url": "https://en.wikipedia.org/wiki/Montana_Park"
+    },
+    {
+      "path": "00004-step-6.png",
+      "step": 6,
+      "captured_at": 1795714773.3157861,
+      "url": "https://en.wikipedia.org/wiki/Dob%C5%99%C3%AD_holubi_se_vracej%C3%AD"
+    },
+    {
+      "path": "00005-step-7.png",
+      "step": 7,
+      "captured_at": 1795714778.2444098,
+      "url": "https://en.wikipedia.org/wiki/Red_Purge"
+    }
+  ],
+  "timeline": [
+    {
+      "step": 1,
+      "at": 1795714751.6218445,
+      "kind": "text",
+      "text": "I’ll open Wikipedia’s random-article page 15 separate times, record each title in order, and return the titles as JSON without creating any files.",
+      "url": null
+    },
+    {
+      "step": 2,
+      "at": 1795714751.8725066,
+      "kind": "tool",
+      "text": "skill",
+      "url": null
+    },
+    {
+      "step": 3,
+      "at": 1795714757.907068,
+      "kind": "tool",
+      "text": "browser_execute",
+      "url": "https://en.wikipedia.org/wiki/VP-48_(1946%E2%80%931991)"
+    },
+    {
+      "step": 4,
+      "at": 1795714763.366416,
+      "kind": "tool",
+      "text": "browser_execute",
+      "url": "https://en.wikipedia.org/wiki/Sun_Kauo-hwa"
+    },
+    {
+      "step": 5,
+      "at": 1795714768.920381,
+      "kind": "tool",
+      "text": "browser_execute",
+      "url": "https://en.wikipedia.org/wiki/Montana_Park"
+    },
+    {
+      "step": 6,
+      "at": 1795714773.3365386,
+      "kind": "tool",
+      "text": "browser_execute",
+      "url": "https://en.wikipedia.org/wiki/Dob%C5%99%C3%AD_holubi_se_vracej%C3%AD"
+    },
+    {
+      "step": 7,
+      "at": 1795714778.265288,
+      "kind": "tool",
+      "text": "browser_execute",
+      "url": "https://en.wikipedia.org/wiki/Red_Purge"
+    },
+    {
+      "step": 8,
+      "at": 1795714782.1341958,
+      "kind": "text",
+      "text": "{\n  \"titles\": [\n    \"Golden poison frog (disambiguation)\",\n    \"Ashfaq Ahmed (Emirati cricketer)\",\n    \"VP-48 (1946–1991)\",\n    \"Sarbuk\",\n    \"The Story of Anastasia\",\n    \"Sun Kauo-hwa\",\n    \"Willem Engel\",\n    \"Saperda subobliterata\",\n    \"Montana Park\",\n    \"Apventure to Atlantis\",\n    \"PTL Satellite Network\",\n    \"Dobří holubi se vracejí\",\n    \"Kyösti Kakkonen\",\n    \"Dave Peacock (musician)\",\n",
+      "url": null
+    }
+  ],
+  "video": {
+    "path": "session-1.mp4",
+    "bytes": 2150725,
+    "started_at": "2026-11-26T17:39:06.098000+00:00"
+  }
+}
