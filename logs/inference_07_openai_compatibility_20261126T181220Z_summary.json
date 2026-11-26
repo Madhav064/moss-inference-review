@@ -1,0 +1,121 @@
+[
+  {
+    "check": "models.list",
+    "verdict": "PASS",
+    "expect": "lists moss/fastlane-1",
+    "detail": "19 models, first=['moss/fastlane-1', 'openai/gpt-6-luna', 'openai/gpt-6.1-terra']",
+    "ms": 329.1
+  },
+  {
+    "check": "responses.create + X-Moss-Indexes",
+    "verdict": "PASS",
+    "expect": "grounded answer",
+    "detail": "id=resp_f91191cbf3434e93b3e5a4003ed8badc model=moss/fastlane-1 usage_in=437 text='The customer asked for a refund.'",
+    "ms": 544.1
+  },
+  {
+    "check": "responses.stream",
+    "verdict": "PASS",
+    "expect": "events + final",
+    "detail": "ttft=374.8ms events={'response.created': 1, 'response.in_progress': 1, 'response.output_item.added': 1, 'response.content_part.added': 1, 'response.output_text.delta': 6, 'response.output_text.done': 1, 'response.content_part.done': 1, 'response.output_item.done': 1, 'response.completed': 1} final='1, 2, 3, 4, 5.'",
+    "ms": 558.6
+  },
+  {
+    "check": "chat.completions.create",
+    "verdict": "PASS",
+    "expect": "one choice",
+    "detail": "choices=1 finish=stop usage={'completion_tokens': 27, 'prompt_tokens': 123, 'total_tokens': 150, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': 0, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}} text='A vector index is a data structure that efficiently stores and searches high-dimensional vectors, en'",
+    "ms": 445.3
+  },
+  {
+    "check": "chat.completions stream + usage",
+    "verdict": "PASS",
+    "expect": "chunks + final usage",
+    "detail": "ttft=135.4ms chunks=9 usage={'completion_tokens': 15, 'prompt_tokens': 95, 'total_tokens': 110, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': 0, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}} text='1, 2, 3, 4, 5.'",
+    "ms": 223.7
+  },
+  {
+    "check": "tool call round trip (responses)",
+    "verdict": "PASS",
+    "expect": "function_call then answer",
+    "detail": "call=get_order_status({'order_id': 'A-1042'}) -> final='Order A-1042 is **out for delivery**, with an estimated arrival today at 6pm.'",
+    "ms": 816.5
+  },
+  {
+    "check": "tool call (chat)",
+    "verdict": "PASS",
+    "expect": "tool_calls",
+    "detail": "finish=tool_calls tool_calls=[('get_order_status', '{\"order_id\": \"A-1042\"}')]",
+    "ms": 317.1
+  },
+  {
+    "check": "structured output (responses)",
+    "verdict": "PASS",
+    "expect": "valid JSON per schema",
+    "detail": "{'city': 'Paris', 'country': 'France'}",
+    "ms": 271.5
+  },
+  {
+    "check": "structured output (chat)",
+    "verdict": "PASS",
+    "expect": "valid JSON per schema",
+    "detail": "{'city': 'Rome', 'country': 'Italy'}",
+    "ms": 273.1
+  },
+  {
+    "check": "multi-turn input list",
+    "verdict": "PASS",
+    "expect": "remembers name",
+    "detail": "'Priya'",
+    "ms": 135.1
+  },
+  {
+    "check": "previous_response_id refused",
+    "verdict": "PASS",
+    "expect": "400 (documented)",
+    "detail": "400 as documented: {'message': 'previous_response_id is not supported. Send the whole conversation in input.', 'type': 'invalid_request_error', 'code': 'unsupported_parameter', 'request_id': 'a7063adda6614c198d43fdb418fccfb5'}",
+    "ms": 76.0
+  },
+  {
+    "check": "store=True ignored",
+    "verdict": "PASS",
+    "expect": "no stored response",
+    "detail": "store ignored; retrieve -> 404 \"\"",
+    "ms": 212.5
+  },
+  {
+    "check": "bad model -> BadRequestError",
+    "verdict": "PASS",
+    "expect": "400 model_not_found",
+    "detail": "BadRequestError code=model_not_found msg=Unknown model no-such-model. Send model moss/fastlane-1, or a vendor model name with your own key in",
+    "ms": 76.3
+  },
+  {
+    "check": "bad key -> AuthenticationError",
+    "verdict": "PASS",
+    "expect": "401",
+    "detail": "AuthenticationError 401 The project credentials were rejected",
+    "ms": 1005.7
+  },
+  {
+    "check": "vendor own name, no key",
+    "verdict": "PASS",
+    "expect": "400 missing_provider_key",
+    "detail": "code=missing_provider_key (docs: missing_provider_key)",
+    "ms": 73.2
+  },
+  {
+    "check": "anthropic + temperature",
+    "verdict": "PASS",
+    "expect": "400 unsupported_parameter",
+    "detail": "code=unsupported_parameter msg=temperature is not supported for model anthropic/claude-haiku-5.5. Remove it from the request.",
+    "ms": 868.2
+  },
+  {
+    "check": "X-Request-Id echoed/logged",
+    "verdict": "NOTE",
+    "expect": "docs: Moss logs it",
+    "detail": "sent X-Request-Id=madhav-test-1795716759; reply x-moss-request-id=cd332dd4482844c0b52d892fb50ca100 x-request-id=None",
+    "ms": 141.6
+  }
+]

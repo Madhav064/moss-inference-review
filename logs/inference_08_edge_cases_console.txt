@@ -1,0 +1,56 @@
+== validation ==
+empty_input                          200      646.7ms    '你好！我是 Moss fastlane-1，由 Moss 提供服务的 AI 模型。\n\n今天有什么我可以帮你的吗？无论是回答问题、协助创作、编写代码，还是进行逻辑分析，我都很乐意为你提供支持。'
+whitespace_input                     200     1013.2ms    'The text you provided is not a standard or widely recognized slogan. It appears to be a specific phrase associated with the **Moss Fastlane-1** model,'
+input_number                         400       64.7ms  invalid_request_error  'input must be a string or a list of items'
+input_missing                        400       75.1ms  invalid_request_error  'input must be a string or a list of items'
+unknown_field                        400       70.1ms  unsupported_parameter  'foo is not supported'
+max_output_tokens_0                  400       76.6ms  invalid_request_error  'max_tokens must be at least 1, got 0. (parameter=max_tokens, value=0)'
+max_output_tokens_neg                400       70.2ms  invalid_request_error  'max_tokens must be at least 1, got -5. (parameter=max_tokens, value=-5)'
+max_output_tokens_1                  200      113.7ms    'The'
+max_output_tokens_1e9                400       89.0ms  context_length_exceeded  'max_completion_tokens=1000000000 cannot be greater than max_model_len=262144. Please request fewer output tokens. (parameter=max_completion_tokens, va'
+temperature_5                        400       75.2ms  invalid_request_error  'temperature must be in [0, 2], got 5.0. (parameter=temperature, value=5.0)'
+model_empty_string                   200      176.4ms    'Hi! How can I help you today?'
+reasoning_effort_on_fastlane         200      174.2ms    'Hi there! How can I help you today?'
+malformed_json                       400       81.8ms  invalid_request_error  'Request body must be JSON'
+unicode_rtl_emoji_nul                200      148.7ms    'ok'
+tool_malformed                       400       81.1ms  invalid_request_error  "1 validation error: {'type': 'missing', 'loc': 'body.tools.0.function.name', 'msg': 'Field required'}"
+builtin_web_search_tool              400       69.0ms  unsupported_parameter  'tools[0] of type web_search is not supported'
+
+== size limits ==
+context_over_262k_tokens             400     1356.1ms  context_length_exceeded  'This request has about 337597 prompt tokens. The limit is 262144.'
+body_over_4mb                        None     562.6ms    'RemoteProtocolError: Server disconnected without sending a response.'
+haiku_over_64k_prompt                400      542.1ms  context_length_exceeded  'This request has about 87518 prompt tokens. The limit is 64000.'
+
+== reply cache correctness ==
+cache_A_french                       200      154.3ms    'Bonjour Sam !'
+cache_B_german_same_input            200      144.6ms    'Hallo, Sam!'
+cache_C_other_model_same_input       200     2017.0ms    'Bonjour Sam !\n\nJe suis ravi de faire ta connaissance, même si je'
+cache_D_max_tokens_5_same_input      200      152.2ms    'Hello, Sam!'
+cache_E_no_index                     200      442.3ms    "I don't have access to your customer data, order history, or internal databases, so I can't identify specific customers who requested refunds.\n\nTo fin"
+cache_F_with_index_same_input        200      435.8ms    'I don’t have information about which specific customers asked for refunds. The available details only indicate that a customer wanted a refund due to '
+cache_G_schema_json                  200      206.0ms    '{\n  "capital": "Paris"\n}'
+cache_H_plain_same_input             200      177.0ms    'The capital of France is **Paris**.'
+
+== burst: 20 concurrent requests (fastlane burst limit is 10) ==
+  #0  200   448.3ms limit=120 remaining=5 reset=3s retry-after=None 
+  #1  200   444.8ms limit=120 remaining=7 reset=2s retry-after=None 
+  #2  200   347.4ms limit=120 remaining=9 reset=1s retry-after=None 
+  #3  429   353.5ms limit=120 remaining=0 reset=5s retry-after=1 Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. Please try again in 1s.
+  #4  200   432.9ms limit=120 remaining=6 reset=2s retry-after=None 
+  #5  200   473.4ms limit=120 remaining=0 reset=5s retry-after=None 
+  #6  200   472.6ms limit=120 remaining=1 reset=5s retry-after=None 
+  #7  429   355.7ms limit=120 remaining=0 reset=5s retry-after=1 Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. Please try again in 1s.
+  #8  200   457.6ms limit=120 remaining=2 reset=4s retry-after=None 
+  #9  429   353.7ms limit=120 remaining=0 reset=5s retry-after=1 Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. Please try again in 1s.
+  #10 200   427.7ms limit=120 remaining=8 reset=1s retry-after=None 
+  #11 200   488.8ms limit=120 remaining=3 reset=4s retry-after=None 
+  #12 429   349.9ms limit=120 remaining=0 reset=5s retry-after=1 Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. Please try again in 1s.
+  #13 200   439.0ms limit=120 remaining=4 reset=3s retry-after=None 
+  #14 429   348.0ms limit=120 remaining=0 reset=5s retry-after=1 Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. Please try again in 1s.
+  #15 429   333.1ms limit=120 remaining=0 reset=5s retry-after=1 Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. Please try again in 1s.
+  #16 429   342.0ms limit=120 remaining=0 reset=5s retry-after=1 Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. Please try again in 1s.
+  #17 429   335.9ms limit=120 remaining=0 reset=5s retry-after=1 Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. Please try again in 1s.
+  #18 429   312.4ms limit=120 remaining=0 reset=5s retry-after=1 Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. Please try again in 1s.
+  #19 429   317.0ms limit=120 remaining=0 reset=5s retry-after=1 Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. Please try again in 1s.
+
+log: logs\inference_edge_20261126T181330Z.jsonl

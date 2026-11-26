@@ -1,0 +1,120 @@
+== 1. index contents (MossClient, local search) ==
+  [refund] 1ms
+     0.838  'Can you process a refund back to my original payment method?'
+     0.786  "I'd rather get a refund than a store credit, please."
+     0.719  'The customer wants a refund because the product was the wrong size.'
+  [damaged item] 0ms
+     0.589  "I'd like to request a refund for the order I received yesterday, it arrived damaged."
+     0.356  'I was double charged for the same item and need a refund for the duplicate.'
+     0.156  'The customer wants a refund because the product was the wrong size.'
+  [delivery] 0ms
+     0.486  "Let me pull up your order; it's currently out for delivery."
+     0.524  "My tracking number says delivered but I don't see the package."
+     0.486  'Has my order been processed yet, or is it still pending?'
+  [account password] 0ms
+     0.782  "I forgot my password and can't log into my account."
+     0.334  'Can you update the email address on my account?'
+     0.332  "I'd like to close my account and delete my personal data."
+  [pricing plan] 0ms
+     0.181  "Can I cancel my subscription so I'm not billed next month?"
+     0.155  "Your order has been canceled and you won't be charged."
+     0.146  'Sure, I can issue a full refund of $84.99 to your card ending in 4412.'
+  [opening hours] 0ms
+     0.029  "Am I eligible for a refund if I've already opened the box?"
+     0.064  'If I cancel now, will I still keep access until the end of the billing period?'
+     0.013  'Can you tell me where my order is right now?'
+
+== 2. grounding: retrieval ON vs OFF ==
+  [ON ] 200 retrieve_ms=3896.7 4739.4ms
+        Q: A customer says their item arrived damaged. What do our records say about it?
+        A: I do not have any records in my context confirming that a specific item arrived damaged. The information provided lists several refund requests, including one for a damaged order received yesterday, but it does not identify the customer or provide any additional details about the damage itself. To get the specific details you are looking for, you would need to check the order history for the parti
+  [OFF] 200 retrieve_ms=0.0 1417.9ms
+        Q: A customer says their item arrived damaged. What do our records say about it?
+        A: I do not have access to your company's internal databases, order history, shipping records, or customer service tickets. As an AI assistant, I cannot see specific customer information or transaction details.
+
+To answer your question, you would need to check:
+1.  **Your internal customer service or CRM system** for the specific order number.
+2.  **Shipping carrier tracking records** for any reporte
+  [ON ] 200 retrieve_ms=8.4 642.0ms
+        Q: Which customers have asked for refunds and why?
+        A: Based on the information provided, there is only one customer mentioned who has asked for a refund. This customer wants the refund because the product they received was the wrong size. They have also specified that they prefer a refund to store credit and have asked about eligibility after opening the box. No other customers or reasons are mentioned.
+  [OFF] 200 retrieve_ms=0.0 1181.6ms
+        Q: Which customers have asked for refunds and why?
+        A: As an AI assistant, I do not have access to your company’s internal customer service records, order history, or private customer communications. Therefore, I cannot tell you which specific customers have asked for refunds or their reasons.
+
+To find this information, please:
+1. Check your company’s customer service ticketing system (e.g., Zendesk, Freshdesk, Salesforce Service Cloud).
+2. Review you
+  [ON ] 200 retrieve_ms=8.3 246.1ms
+        Q: What is our company's phone number?
+        A: I do not know our company's phone number.
+  [OFF] 200 retrieve_ms=0.0 1188.0ms
+        Q: What is our company's phone number?
+        A: I don’t have access to your company’s specific contact information, including its phone number, as I am an AI assistant and do not have internal access to your organization’s private data.
+
+To find your company’s phone number, you can:
+1. Check your company’s official website (usually in the "Contact Us" or "Footer" section).
+2. Look at recent business cards or letterhead.
+3. Consult your internal
+
+== 3. retrieval overhead (n=15 each, interleaved, cache off) ==
+  retrieval on : n=15 TTFT p50=176.5 p90=184.4 min=159.1
+  retrieval off: n=15 TTFT p50=126.9 p90=147.0 min=111.6
+  x-moss-retrieve-ms: p50=10.8 p90=11.4 max=22.7
+
+== 4. edge cases ==
+  unknown_index                  403 retrieve_ms=None ERR permission_error: X-Moss-Indexes names an index outside this project
+  known_plus_unknown             403 retrieve_ms=None ERR permission_error: X-Moss-Indexes names an index outside this project
+  empty_index_header             200 retrieve_ms=0.0 A: 'I do not have access to any specific customer data or transaction records to identify which customers asked for refunds.'
+  duplicate_index                200 retrieve_ms=8.6 A: 'One customer requested a refund because the product was the wrong size.'
+Traceback (most recent call last):
+  File ".venv\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File ".venv\lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File ".venv\lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File ".venv\lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+  File ".venv\lib\site-packages\httpcore\_sync\connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+  File ".venv\lib\site-packages\httpcore\_sync\http11.py", line 136, in handle_request
+    raise exc
+  File ".venv\lib\site-packages\httpcore\_sync\http11.py", line 86, in handle_request
+    self._send_request_headers(**kwargs)
+  File ".venv\lib\site-packages\httpcore\_sync\http11.py", line 144, in _send_request_headers
+    with map_exceptions({h11.LocalProtocolError: LocalProtocolError}):
+  File "<python>\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File ".venv\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.LocalProtocolError: Illegal header value b' voice-agent-context '
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "scripts\retrieval_test.py", line 155, in <module>
+    main()
+  File "scripts\retrieval_test.py", line 144, in main
+    rec = call(c, "Which customers asked for refunds? One sentence.", {**h, "X-Moss-Cache": h.get("X-Moss-Cache", "off")}, stream=False, max_out=60)
+  File "scripts\retrieval_test.py", line 33, in call
+    r = c.post(f"{BASE_URL}/responses", json=body, headers=headers)
+  File ".venv\lib\site-packages\httpx\_client.py", line 1144, in post
+    return self.request(
+  File ".venv\lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+  File ".venv\lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+  File ".venv\lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File ".venv\lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File ".venv\lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File ".venv\lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "<python>\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File ".venv\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.LocalProtocolError: Illegal header value b' voice-agent-context '

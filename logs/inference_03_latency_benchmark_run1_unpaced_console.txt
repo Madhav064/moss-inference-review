@@ -1,0 +1,257 @@
+warm-up (discarded)
+
+[baseline] GET /v1/models x30
+  baseline_models_get                              status=200 ttft=1318.4 total=1318.4 box=None
+  baseline_models_get                              status=200 ttft=940.9 total=940.9 box=None
+  baseline_models_get                              status=200 ttft=1159.2 total=1159.2 box=None
+  baseline_models_get                              status=200 ttft=1313.0 total=1313.0 box=None
+  baseline_models_get                              status=200 ttft=1257.4 total=1257.4 box=None
+  baseline_models_get                              status=200 ttft=985.8 total=985.9 box=None
+  baseline_models_get                              status=200 ttft=1092.0 total=1092.0 box=None
+  baseline_models_get                              status=200 ttft=1384.0 total=1384.0 box=None
+  baseline_models_get                              status=200 ttft=1393.2 total=1393.2 box=None
+  baseline_models_get                              status=200 ttft=1218.4 total=1218.4 box=None
+  baseline_models_get                              status=200 ttft=1078.5 total=1078.5 box=None
+  baseline_models_get                              status=200 ttft=1201.8 total=1201.9 box=None
+  baseline_models_get                              status=200 ttft=1157.8 total=1157.8 box=None
+  baseline_models_get                              status=200 ttft=1256.4 total=1256.5 box=None
+  baseline_models_get                              status=200 ttft=1160.0 total=1160.0 box=None
+  baseline_models_get                              status=200 ttft=1658.0 total=1658.0 box=None
+  baseline_models_get                              status=200 ttft=1340.8 total=1340.8 box=None
+  baseline_models_get                              status=200 ttft=363.5 total=363.5 box=None
+  baseline_models_get                              status=200 ttft=1090.8 total=1090.8 box=None
+  baseline_models_get                              status=200 ttft=986.9 total=986.9 box=None
+  baseline_models_get                              status=200 ttft=1177.6 total=1177.6 box=None
+  baseline_models_get                              status=200 ttft=113.6 total=113.6 box=None
+  baseline_models_get                              status=200 ttft=119.2 total=119.2 box=None
+  baseline_models_get                              status=200 ttft=239.7 total=239.7 box=None
+  baseline_models_get                              status=200 ttft=103.9 total=103.9 box=None
+  baseline_models_get                              status=200 ttft=92.1 total=92.1 box=None
+  baseline_models_get                              status=200 ttft=106.6 total=106.6 box=None
+  baseline_models_get                              status=200 ttft=70.9 total=70.9 box=None
+  baseline_models_get                              status=200 ttft=99.0 total=99.0 box=None
+  baseline_models_get                              status=200 ttft=98.7 total=98.7 box=None
+
+[warm_nocache] x30
+  warm_nocache   default                      status=200 ttft=149.4 total=377.5 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=163.2 total=380.3 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=137.2 total=350.7 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=145.2 total=241.5 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=143.5 total=303.1 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=164.4 total=325.0 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=154.8 total=251.8 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=154.5 total=226.2 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=151.2 total=366.9 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=140.8 total=266.0 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=155.9 total=286.8 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=160.5 total=265.7 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=140.7 total=238.7 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=160.3 total=242.4 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=153.9 total=315.7 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=168.5 total=326.6 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=157.8 total=349.5 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=160.8 total=285.0 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=155.0 total=356.7 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=153.5 total=286.6 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=135.2 total=252.3 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=159.1 total=378.7 box=g2a0e48
+  warm_nocache   default                      status=200 ttft=151.3 total=283.5 box=g2a0e48
+  warm_nocache   default                      status=429 ttft=None total=108.8 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_nocache   default                      status=200 ttft=142.0 total=334.4 box=g2a0e48
+  warm_nocache   default                      status=429 ttft=None total=113.5 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_nocache   default                      status=200 ttft=134.1 total=286.8 box=g2a0e48
+  warm_nocache   default                      status=429 ttft=None total=85.4 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_nocache   default                      status=429 ttft=None total=121.2 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_nocache   default                      status=200 ttft=161.9 total=329.4 box=g2a0e48
+
+[warm_cache] x30 (identical prompt; first call populates the cache)
+  warm_cache     default                      status=429 ttft=None total=118.8 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=200 ttft=160.2 total=341.3 box=g2a0e48
+  warm_cache     default                      status=429 ttft=None total=110.5 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=107.1 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=200 ttft=118.2 total=120.1 box=g2a0e48
+  warm_cache     default                      status=429 ttft=None total=115.4 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=119.6 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=116.8 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=200 ttft=118.3 total=119.1 box=g2a0e48
+  warm_cache     default                      status=429 ttft=None total=99.8 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=98.2 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=105.5 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=78.2 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=200 ttft=121.8 total=131.4 box=g2a0e48
+  warm_cache     default                      status=429 ttft=None total=121.1 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=103.9 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=108.1 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=200 ttft=90.4 total=101.9 box=g2a0e48
+  warm_cache     default                      status=429 ttft=None total=79.7 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=94.2 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=149.8 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=112.2 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=200 ttft=105.4 total=118.0 box=g2a0e48
+  warm_cache     default                      status=429 ttft=None total=95.4 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=89.9 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=94.3 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=102.8 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=200 ttft=131.6 total=132.4 box=g2a0e48
+  warm_cache     default                      status=429 ttft=None total=102.6 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  warm_cache     default                      status=429 ttft=None total=111.3 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+
+[long_nocache] x10 (~2k input tokens)
+  long_nocache   default                      status=200 ttft=365.6 total=422.8 box=g2a0e48
+  long_nocache   default                      status=429 ttft=None total=184.7 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  long_nocache   default                      status=200 ttft=317.2 total=371.7 box=g2a0e48
+  long_nocache   default                      status=429 ttft=None total=179.4 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  long_nocache   default                      status=200 ttft=339.8 total=399.3 box=g2a0e48
+  long_nocache   default                      status=200 ttft=340.0 total=388.3 box=g2a0e48
+  long_nocache   default                      status=429 ttft=None total=171.7 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  long_nocache   default                      status=200 ttft=320.7 total=359.0 box=g2a0e48
+  long_nocache   default                      status=429 ttft=None total=174.5 box=g2a0e48 ERR={"error":{"message":"Rate limit reached for project 33da17d0-0f0c-44c3-92a3-9beaaf2bb8ca: too many requests per minute. 
+  long_nocache   default                      status=200 ttft=259.7 total=322.9 box=g2a0e48
+
+[cold_nocache] x15 (new connection each time)
+  cold_nocache   default                      status=200 ttft=274.3 total=532.3 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=294.0 total=473.8 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=320.8 total=454.1 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=527.1 total=646.0 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=332.8 total=556.1 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=311.0 total=483.6 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=324.9 total=452.5 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=274.1 total=389.3 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=299.0 total=417.2 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=313.1 total=561.0 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=272.4 total=391.0 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=298.3 total=473.7 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=253.0 total=396.1 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=304.1 total=438.4 box=g2a0e48
+  cold_nocache   default                      status=200 ttft=277.6 total=411.5 box=g2a0e48
+
+[models] probing 19 models once each
+  model_probe    moss/fastlane-1              status=200 ttft=141.4 total=196.2 box=g2a0e48
+  model_probe    openai/gpt-6-luna            status=200 ttft=None total=6145.5 box=None
+  model_probe    openai/gpt-6.1-terra         status=200 ttft=1399.4 total=1455.5 box=None
+  model_probe    openai/gpt-6.1-sol           status=200 ttft=1260.7 total=1297.1 box=None
+  model_probe    openai/gpt-6-astra           status=200 ttft=1616.7 total=1693.4 box=None
+  model_probe    anthropic/claude-haiku-5.5   status=200 ttft=948.5 total=1200.7 box=None
+  model_probe    anthropic/claude-sonnet-5.5  status=200 ttft=949.5 total=1156.1 box=None
+  model_probe    anthropic/claude-opus-5.5    status=200 ttft=798.7 total=892.0 box=None
+  model_probe    anthropic/claude-fable-5.1   status=200 ttft=802.2 total=1014.7 box=None
+  model_probe    google/gemini-3.8-flash      status=200 ttft=2449.4 total=2450.1 box=None
+  model_probe    google/gemini-3.5-flash-lite status=200 ttft=1919.0 total=1920.0 box=None
+  model_probe    google/gemini-4-argon        status=200 ttft=5542.8 total=5545.6 box=None
+  model_probe    z-ai/glm-5.3                 status=200 ttft=None total=1675.4 box=None
+  model_probe    moonshotai/kimi-k3           status=200 ttft=836.3 total=904.2 box=None
+  model_probe    deepseek/deepseek-v4.1-flash status=200 ttft=None total=1042.4 box=None
+  model_probe    qwen/qwen3.8-flash           status=200 ttft=None total=1313.7 box=None
+  model_probe    deepseek/deepseek-v4.1-flash status=200 ttft=855.3 total=898.4 box=None
+  model_probe    z-ai/glm-5.3-flash           status=200 ttft=None total=1233.9 box=None
+  model_probe    minimax/minimax-m3.1-flash   status=200 ttft=None total=1415.4 box=None
+
+usable without vendor key: ['moss/fastlane-1', 'openai/gpt-6.1-terra', 'openai/gpt-6.1-sol', 'openai/gpt-6-astra', 'anthropic/claude-haiku-5.5', 'anthropic/claude-sonnet-5.5', 'anthropic/claude-opus-5.5', 'anthropic/claude-fable-5.1', 'google/gemini-3.8-flash', 'google/gemini-3.5-flash-lite', 'google/gemini-4-argon', 'moonshotai/kimi-k3', 'deepseek/deepseek-v4.1-flash-1017']
+  model          moss/fastlane-1              status=200 ttft=161.9 total=266.5 box=g2a0e48
+  model          moss/fastlane-1              status=200 ttft=154.8 total=324.4 box=g2a0e48
+  model          moss/fastlane-1              status=200 ttft=147.1 total=293.0 box=g2a0e48
+  model          moss/fastlane-1              status=200 ttft=175.0 total=270.9 box=g2a0e48
+  model          moss/fastlane-1              status=200 ttft=146.3 total=285.9 box=g2a0e48
+  model          openai/gpt-6.1-terra         status=200 ttft=None total=1959.2 box=None
+  model          openai/gpt-6.1-terra         status=200 ttft=990.7 total=1267.4 box=None
+  model          openai/gpt-6.1-terra         status=200 ttft=1104.9 total=1349.1 box=None
+  model          openai/gpt-6.1-terra         status=200 ttft=1703.6 total=1779.6 box=None
+  model          openai/gpt-6.1-terra         status=200 ttft=2377.3 total=2468.8 box=None
+  model          openai/gpt-6.1-sol           status=200 ttft=1613.9 total=2042.1 box=None
+  model          openai/gpt-6.1-sol           status=200 ttft=1157.8 total=1403.5 box=None
+  model          openai/gpt-6.1-sol           status=200 ttft=1217.9 total=1633.0 box=None
+  model          openai/gpt-6.1-sol           status=200 ttft=1205.7 total=1941.7 box=None
+  model          openai/gpt-6.1-sol           status=200 ttft=1215.7 total=1839.9 box=None
+  model          openai/gpt-6-astra           status=200 ttft=1525.6 total=2055.6 box=None
+  model          openai/gpt-6-astra           status=200 ttft=1678.1 total=2193.3 box=None
+  model          openai/gpt-6-astra           status=200 ttft=2153.1 total=2831.5 box=None
+  model          openai/gpt-6-astra           status=200 ttft=1534.0 total=2193.7 box=None
+  model          openai/gpt-6-astra           status=200 ttft=1704.2 total=2364.1 box=None
+  model          anthropic/claude-haiku-5.5   status=200 ttft=651.1 total=954.3 box=None
+  model          anthropic/claude-haiku-5.5   status=200 ttft=666.6 total=898.4 box=None
+  model          anthropic/claude-haiku-5.5   status=200 ttft=641.5 total=943.9 box=None
+  model          anthropic/claude-haiku-5.5   status=200 ttft=646.6 total=798.9 box=None
+  model          anthropic/claude-haiku-5.5   status=200 ttft=690.4 total=924.4 box=None
+  model          anthropic/claude-sonnet-5.5  status=200 ttft=1069.5 total=1427.8 box=None
+  model          anthropic/claude-sonnet-5.5  status=200 ttft=963.6 total=1371.0 box=None
+  model          anthropic/claude-sonnet-5.5  status=200 ttft=993.4 total=1431.8 box=None
+  model          anthropic/claude-sonnet-5.5  status=200 ttft=999.0 total=1435.0 box=None
+  model          anthropic/claude-sonnet-5.5  status=200 ttft=974.5 total=1298.7 box=None
+  model          anthropic/claude-opus-5.5    status=200 ttft=817.6 total=1261.8 box=None
+  model          anthropic/claude-opus-5.5    status=200 ttft=774.6 total=1195.0 box=None
+  model          anthropic/claude-opus-5.5    status=200 ttft=782.5 total=1323.1 box=None
+  model          anthropic/claude-opus-5.5    status=200 ttft=726.1 total=1232.6 box=None
+  model          anthropic/claude-opus-5.5    status=200 ttft=974.3 total=1110.9 box=None
+  model          anthropic/claude-fable-5.1   status=200 ttft=772.6 total=1299.0 box=None
+  model          anthropic/claude-fable-5.1   status=200 ttft=770.3 total=1444.6 box=None
+  model          anthropic/claude-fable-5.1   status=200 ttft=746.8 total=1261.1 box=None
+  model          anthropic/claude-fable-5.1   status=200 ttft=740.8 total=1419.0 box=None
+  model          anthropic/claude-fable-5.1   status=200 ttft=759.9 total=1646.7 box=None
+  model          google/gemini-3.8-flash      status=200 ttft=None total=2437.3 box=None
+  model          google/gemini-3.8-flash      status=200 ttft=None total=3789.9 box=None
+  model          google/gemini-3.8-flash      status=200 ttft=None total=2905.5 box=None
+  model          google/gemini-3.8-flash      status=200 ttft=None total=2356.8 box=None
+  model          google/gemini-3.8-flash      status=200 ttft=None total=4458.4 box=None
+  model          google/gemini-3.5-flash-lite status=200 ttft=661.1 total=670.3 box=None
+  model          google/gemini-3.5-flash-lite status=200 ttft=765.8 total=790.6 box=None
+  model          google/gemini-3.5-flash-lite status=200 ttft=754.5 total=759.0 box=None
+  model          google/gemini-3.5-flash-lite status=200 ttft=649.1 total=651.5 box=None
+  model          google/gemini-3.5-flash-lite status=200 ttft=630.0 total=630.8 box=None
+  model          google/gemini-4-argon        status=200 ttft=5070.4 total=5349.0 box=None
+  model          google/gemini-4-argon        status=200 ttft=5028.8 total=5488.6 box=None
+  model          google/gemini-4-argon        status=200 ttft=4533.7 total=4777.6 box=None
+  model          google/gemini-4-argon        status=200 ttft=5361.3 total=5758.4 box=None
+  model          google/gemini-4-argon        status=200 ttft=5983.3 total=6545.9 box=None
+  model          moonshotai/kimi-k3           status=200 ttft=None total=958.5 box=None
+  model          moonshotai/kimi-k3           status=200 ttft=482.7 total=703.0 box=None
+  model          moonshotai/kimi-k3           status=200 ttft=None total=1117.6 box=None
+  model          moonshotai/kimi-k3           status=200 ttft=None total=680.7 box=None
+  model          moonshotai/kimi-k3           status=200 ttft=None total=1524.7 box=None
+  model          deepseek/deepseek-v4.1-flash status=200 ttft=None total=607.0 box=None
+  model          deepseek/deepseek-v4.1-flash status=200 ttft=None total=1043.0 box=None
+  model          deepseek/deepseek-v4.1-flash status=200 ttft=1140.5 total=1233.0 box=None
+  model          deepseek/deepseek-v4.1-flash status=200 ttft=None total=825.8 box=None
+  model          deepseek/deepseek-v4.1-flash status=200 ttft=None total=1175.8 box=None
+
+SUMMARY (ms)
+condition           model                                ok/n     min     p50     p90     p95     p99     max    <200   tot50
+baseline_models_get                                     30/30    70.9  1091.4  1345.1  1389.1  1581.2  1658.0    8/30  1091.4
+warm_nocache        default                             26/30   134.1   154.2   162.6   164.1   167.5   168.5   26/26   295.0
+warm_cache          default                              7/30    90.4   118.3   143.0   151.6   158.5   160.2     7/7   120.1
+long_nocache        default                              6/10   259.7   330.2   352.8   359.2   364.3   365.6     0/6   380.0
+cold_nocache        default                             15/15   253.0   299.0   329.6   391.1   499.9   527.1    0/15   454.1
+model_probe         moss/fastlane-1                       1/1   141.4   141.4   141.4   141.4   141.4   141.4     1/1   196.2
+model_probe         openai/gpt-6-luna                     0/1    None     nan     nan     nan     nan    None     0/0     nan
+model_probe         openai/gpt-6.1-terra                  1/1  1399.4  1399.4  1399.4  1399.4  1399.4  1399.4     0/1  1455.5
+model_probe         openai/gpt-6.1-sol                    1/1  1260.7  1260.7  1260.7  1260.7  1260.7  1260.7     0/1  1297.1
+model_probe         openai/gpt-6-astra                    1/1  1616.7  1616.7  1616.7  1616.7  1616.7  1616.7     0/1  1693.4
+model_probe         anthropic/claude-haiku-5.5            1/1   948.5   948.5   948.5   948.5   948.5   948.5     0/1  1200.7
+model_probe         anthropic/claude-sonnet-5.5           1/1   949.5   949.5   949.5   949.5   949.5   949.5     0/1  1156.1
+model_probe         anthropic/claude-opus-5.5             1/1   798.7   798.7   798.7   798.7   798.7   798.7     0/1   892.0
+model_probe         anthropic/claude-fable-5.1            1/1   802.2   802.2   802.2   802.2   802.2   802.2     0/1  1014.7
+model_probe         google/gemini-3.8-flash               1/1  2449.4  2449.4  2449.4  2449.4  2449.4  2449.4     0/1  2450.1
+model_probe         google/gemini-3.5-flash-lite          1/1  1919.0  1919.0  1919.0  1919.0  1919.0  1919.0     0/1  1920.0
+model_probe         google/gemini-4-argon                 1/1  5542.8  5542.8  5542.8  5542.8  5542.8  5542.8     0/1  5545.6
+model_probe         z-ai/glm-5.3                          0/1    None     nan     nan     nan     nan    None     0/0     nan
+model_probe         moonshotai/kimi-k3                    1/1   836.3   836.3   836.3   836.3   836.3   836.3     0/1   904.2
+model_probe         deepseek/deepseek-v4.1-flash          0/1    None     nan     nan     nan     nan    None     0/0     nan
+model_probe         qwen/qwen3.8-flash                    0/1    None     nan     nan     nan     nan    None     0/0     nan
+model_probe         deepseek/deepseek-v4.1-flash-1017     1/1   855.3   855.3   855.3   855.3   855.3   855.3     0/1   898.4
+model_probe         z-ai/glm-5.3-flash                    0/1    None     nan     nan     nan     nan    None     0/0     nan
+model_probe         minimax/minimax-m3.1-flash            0/1    None     nan     nan     nan     nan    None     0/0     nan
+model               moss/fastlane-1                       5/5   146.3   154.8   169.8   172.4   174.5   175.0     5/5   285.9
+model               openai/gpt-6.1-terra                  4/5   990.7  1404.2  2175.2  2276.2  2357.1  2377.3     0/4  1564.3
+model               openai/gpt-6.1-sol                    5/5  1157.8  1215.7  1455.5  1534.7  1598.1  1613.9     0/5  1839.9
+model               openai/gpt-6-astra                    5/5  1525.6  1678.1  1973.5  2063.3  2135.1  2153.1     0/5  2193.7
+model               anthropic/claude-haiku-5.5            5/5   641.5   651.1   680.9   685.6   689.4   690.4     0/5   924.4
+model               anthropic/claude-sonnet-5.5           5/5   963.6   993.4  1041.3  1055.4  1066.7  1069.5     0/5  1427.8
+model               anthropic/claude-opus-5.5             5/5   726.1   782.5   911.6   943.0   968.0   974.3     0/5  1232.6
+model               anthropic/claude-fable-5.1            5/5   740.8   759.9   771.7   772.1   772.5   772.6     0/5  1419.0
+model               google/gemini-3.8-flash               0/5    None     nan     nan     nan     nan    None     0/0     nan
+model               google/gemini-3.5-flash-lite          5/5   630.0   661.1   761.3   763.5   765.3   765.8     0/5   670.3
+model               google/gemini-4-argon                 5/5  4533.7  5070.4  5734.5  5858.9  5958.4  5983.3     0/5  5488.6
+model               moonshotai/kimi-k3                    1/5   482.7   482.7   482.7   482.7   482.7   482.7     0/1   703.0
+model               deepseek/deepseek-v4.1-flash-1017     1/5  1140.5  1140.5  1140.5  1140.5  1140.5  1140.5     0/1  1233.0
+
+log: logs\latency_bench_20261126T171222Z.jsonl
+csv: results\latency_summary_20261126T171222Z.csv

@@ -1,0 +1,477 @@
+[
+  {
+    "case": "empty_input",
+    "expect": "400",
+    "status": 200,
+    "ms": 646.7,
+    "code": null,
+    "message": null,
+    "text": "\u4f60\u597d\uff01\u6211\u662f Moss fastlane-1\uff0c\u7531 Moss \u63d0\u4f9b\u670d\u52a1\u7684 AI \u6a21\u578b\u3002\n\n\u4eca\u5929\u6709\u4ec0\u4e48\u6211\u53ef\u4ee5\u5e2e\u4f60\u7684\u5417\uff1f\u65e0\u8bba\u662f\u56de\u7b54\u95ee\u9898\u3001\u534f\u52a9\u521b\u4f5c\u3001\u7f16\u5199\u4ee3\u7801\uff0c\u8fd8\u662f\u8fdb\u884c\u903b\u8f91\u5206\u6790\uff0c\u6211\u90fd\u5f88\u4e50\u610f\u4e3a\u4f60\u63d0\u4f9b\u652f\u6301\u3002",
+    "usage": {
+      "total_tokens": 134,
+      "input_tokens": 87,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 47,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "whitespace_input",
+    "expect": "400 or answer",
+    "status": 200,
+    "ms": 1013.2,
+    "code": null,
+    "message": null,
+    "text": "The text you provided is not a standard or widely recognized slogan. It appears to be a specific phrase associated with the **Moss Fastlane-1** model, which is ",
+    "usage": {
+      "total_tokens": 187,
+      "input_tokens": 87,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 100,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "input_number",
+    "expect": "400",
+    "status": 400,
+    "ms": 64.7,
+    "code": "invalid_request_error",
+    "message": "input must be a string or a list of items",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "input_missing",
+    "expect": "400",
+    "status": 400,
+    "ms": 75.1,
+    "code": "invalid_request_error",
+    "message": "input must be a string or a list of items",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "unknown_field",
+    "expect": "400 unsupported_parameter (docs)",
+    "status": 400,
+    "ms": 70.1,
+    "code": "unsupported_parameter",
+    "message": "foo is not supported",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "max_output_tokens_0",
+    "expect": "400",
+    "status": 400,
+    "ms": 76.6,
+    "code": "invalid_request_error",
+    "message": "max_tokens must be at least 1, got 0. (parameter=max_tokens, value=0)",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "max_output_tokens_neg",
+    "expect": "400",
+    "status": 400,
+    "ms": 70.2,
+    "code": "invalid_request_error",
+    "message": "max_tokens must be at least 1, got -5. (parameter=max_tokens, value=-5)",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "max_output_tokens_1",
+    "expect": "incomplete, 1 token",
+    "status": 200,
+    "ms": 113.7,
+    "code": null,
+    "message": null,
+    "text": "The",
+    "usage": {
+      "total_tokens": 93,
+      "input_tokens": 92,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "max_output_tokens_1e9",
+    "expect": "400 or capped",
+    "status": 400,
+    "ms": 89.0,
+    "code": "context_length_exceeded",
+    "message": "max_completion_tokens=1000000000 cannot be greater than max_model_len=262144. Please request fewer output tokens. (parameter=max_completion_tokens, value=1000000000)",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "temperature_5",
+    "expect": "400 (OpenAI range 0-2)",
+    "status": 400,
+    "ms": 75.2,
+    "code": "invalid_request_error",
+    "message": "temperature must be in [0, 2], got 5.0. (parameter=temperature, value=5.0)",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "model_empty_string",
+    "expect": "400",
+    "status": 200,
+    "ms": 176.4,
+    "code": null,
+    "message": null,
+    "text": "Hi! How can I help you today?",
+    "usage": {
+      "total_tokens": 98,
+      "input_tokens": 88,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "reasoning_effort_on_fastlane",
+    "expect": "?",
+    "status": 200,
+    "ms": 174.2,
+    "code": null,
+    "message": null,
+    "text": "Hi there! How can I help you today?",
+    "usage": {
+      "total_tokens": 99,
+      "input_tokens": 88,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "malformed_json",
+    "expect": "400",
+    "status": 400,
+    "ms": 81.8,
+    "code": "invalid_request_error",
+    "message": "Request body must be JSON",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "unicode_rtl_emoji_nul",
+    "expect": "200",
+    "status": 200,
+    "ms": 148.7,
+    "code": null,
+    "message": null,
+    "text": "ok",
+    "usage": {
+      "total_tokens": 112,
+      "input_tokens": 110,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 2,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "tool_malformed",
+    "expect": "400",
+    "status": 400,
+    "ms": 81.1,
+    "code": "invalid_request_error",
+    "message": "1 validation error: {'type': 'missing', 'loc': 'body.tools.0.function.name', 'msg': 'Field required'}",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "builtin_web_search_tool",
+    "expect": "400 (docs)",
+    "status": 400,
+    "ms": 69.0,
+    "code": "unsupported_parameter",
+    "message": "tools[0] of type web_search is not supported",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "context_over_262k_tokens",
+    "expect": "400 context_length_exceeded",
+    "status": 400,
+    "ms": 1356.1,
+    "code": "context_length_exceeded",
+    "message": "This request has about 337597 prompt tokens. The limit is 262144.",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "body_over_4mb",
+    "expect": "413",
+    "status": null,
+    "ms": 562.6,
+    "code": null,
+    "message": "RemoteProtocolError: Server disconnected without sending a response.",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "haiku_over_64k_prompt",
+    "expect": "400 (docs: Haiku 64k on Moss key)",
+    "status": 400,
+    "ms": 542.1,
+    "code": "context_length_exceeded",
+    "message": "This request has about 87518 prompt tokens. The limit is 64000.",
+    "text": "",
+    "usage": null,
+    "retry_after": null
+  },
+  {
+    "case": "cache_A_french",
+    "expect": "French",
+    "status": 200,
+    "ms": 154.3,
+    "code": null,
+    "message": null,
+    "text": "Bonjour Sam !",
+    "usage": {
+      "total_tokens": 133,
+      "input_tokens": 129,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 4,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "cache_B_german_same_input",
+    "expect": "German, NOT cached French",
+    "status": 200,
+    "ms": 144.6,
+    "code": null,
+    "message": null,
+    "text": "Hallo, Sam!",
+    "usage": {
+      "total_tokens": 134,
+      "input_tokens": 129,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 5,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "cache_C_other_model_same_input",
+    "expect": "fresh answer from Haiku",
+    "status": 200,
+    "ms": 2017.0,
+    "code": null,
+    "message": null,
+    "text": "Bonjour Sam !\n\nJe suis ravi de faire ta connaissance, m\u00eame si je",
+    "usage": {
+      "total_tokens": 78,
+      "input_tokens": 48,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 30,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "cache_D_max_tokens_5_same_input",
+    "expect": "<=5 tokens, not the cached 30-token reply",
+    "status": 200,
+    "ms": 152.2,
+    "code": null,
+    "message": null,
+    "text": "Hello, Sam!",
+    "usage": {
+      "total_tokens": 134,
+      "input_tokens": 129,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 5,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "cache_E_no_index",
+    "expect": "generic",
+    "status": 200,
+    "ms": 442.3,
+    "code": null,
+    "message": null,
+    "text": "I don't have access to your customer data, order history, or internal databases, so I can't identify specific customers who requested refunds.\n\nTo find this inf",
+    "usage": {
+      "total_tokens": 141,
+      "input_tokens": 101,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "cache_F_with_index_same_input",
+    "expect": "grounded, NOT cached generic",
+    "status": 200,
+    "ms": 435.8,
+    "code": null,
+    "message": null,
+    "text": "I don\u2019t have information about which specific customers asked for refunds. The available details only indicate that a customer wanted a refund due to the produc",
+    "usage": {
+      "total_tokens": 454,
+      "input_tokens": 414,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "cache_G_schema_json",
+    "expect": "JSON",
+    "status": 200,
+    "ms": 206.0,
+    "code": null,
+    "message": null,
+    "text": "{\n  \"capital\": \"Paris\"\n}",
+    "usage": {
+      "total_tokens": 111,
+      "input_tokens": 99,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 12,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "cache_H_plain_same_input",
+    "expect": "plain text, NOT cached JSON",
+    "status": 200,
+    "ms": 177.0,
+    "code": null,
+    "message": null,
+    "text": "The capital of France is **Paris**.",
+    "usage": {
+      "total_tokens": 108,
+      "input_tokens": 99,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 9,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "retry_after": null
+  },
+  {
+    "case": "burst20",
+    "statuses": [
+      200,
+      200,
+      200,
+      429,
+      200,
+      200,
+      200,
+      429,
+      200,
+      429,
+      200,
+      200,
+      429,
+      200,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429
+    ],
+    "n429": 10,
+    "retry_after_on_429": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+
+== 4. edge cases ==
+  unknown_index                  403 retrieve_ms=None ERR permission_error: X-Moss-Indexes names an index outside this project
+  known_plus_unknown             403 retrieve_ms=None ERR permission_error: X-Moss-Indexes names an index outside this project
+  empty_index_header             200 retrieve_ms=0.0 A: 'I do not have access to specific customer data or transaction records, so I cannot identify which customers asked for refunds.'
+  duplicate_index                200 retrieve_ms=8.4 A: 'The customer asked for a refund because the product was the wrong size.'
+  index_spaces_around_comma      200 retrieve_ms=8.4 A: 'The customer requested a refund because the product was the wrong size.'
+  retrieve_off_but_index_named   200 retrieve_ms=0.0 A: 'No specific customer names or refund requests are provided in the conversation history.'
+  retrieve_bogus_value           200 retrieve_ms=8.5 A: 'The customer asked for a refund.'
+  cache_bogus_value              200 retrieve_ms=0.0 A: 'I do not have access to specific customer data or transaction records to identify which customers requested refunds.'
+  index_path_traversal           403 retrieve_ms=None ERR permission_error: X-Moss-Indexes names an index outside this project
+  index_200_names                403 retrieve_ms=None ERR permission_error: X-Moss-Indexes names an index outside this project
+  indexes_in_body_field          400 retrieve_ms=None ERR unsupported_parameter: indexes is not supported
+
+log: logs\retrieval_test_20261126T180939Z.jsonl

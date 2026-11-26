@@ -1,0 +1,27 @@
+r00  A_max40=156.5  B_max600=160.3  C_models=191.8
+r01  A_max40=1657.2  B_max600=2033.7  C_models=1382.1
+r02  A_max40=1512.9  B_max600=1531.7  C_models=222.3
+r03  A_max40=175.1  B_max600=208.2  C_models=127.3
+r04  A_max40=162.4  B_max600=195.3  C_models=138.9
+r05  A_max40=165.2  B_max600=384.1  C_models=92.6
+r06  A_max40=170.8  B_max600=163.4  C_models=80.3
+r07  A_max40=187.5  B_max600=167.6  C_models=77.3
+r08  A_max40=179.7  B_max600=162.2  C_models=94.3
+r09  A_max40=169.8  B_max600=156.2  C_models=108.3
+r10  A_max40=295.1  B_max600=148.3  C_models=122.7
+r11  A_max40=311.0  B_max600=207.8  C_models=217.6
+r12  A_max40=225.4  B_max600=157.0  C_models=123.8
+r13  A_max40=148.8  B_max600=142.0  C_models=134.1
+r14  A_max40=152.1  B_max600=151.9  C_models=74.5
+r15  A_max40=177.1  B_max600=178.3  C_models=91.5
+r16  A_max40=165.7  B_max600=146.4  C_models=95.3
+r17  A_max40=149.3  B_max600=157.8  C_models=119.8
+r18  A_max40=361.6  B_max600=153.6  C_models=2109.2
+r19  A_max40=1467.8  B_max600=1433.9  C_models=1302.1
+
+arm        n   p50    p90    p99    mean   <200
+A_max40    20  176.1 1472.3 1629.8   399.6  13/20
+B_max600   20  162.8 1443.7 1938.3   402.0  14/20
+C_models   20  123.2 1310.1 1971.1   345.3  15/20
+
+log: logs\latency_control_20261126T172559Z.jsonl
